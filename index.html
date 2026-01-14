@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metals and Non-Metals 2 | Rank Maker MCQs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-violet: #bc13fe;
+            --neon-purple: #8b5cf6;
+            --lavender: #e9d5ff;
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
+        }
+
+        .light-orb {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            animation: move 5s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+            0% { transform: translate(-15%, -15%) scale(1); }
+            50% { transform: translate(15%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, 20%) scale(0.9); }
+        }
+
+        /* The Animated Border Container for the main pad */
+        .impulse-container {
+            position: relative;
+            border-radius: 24px;
+            padding: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .impulse-container::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 100%;
+            background: linear-gradient(
+                90deg, 
+                transparent, 
+                var(--neon-blue), 
+                var(--lavender), 
+                var(--neon-blue), 
+                transparent
+            );
+            filter: blur(5px);
+            animation: impulseFlow 4s linear infinite;
+            top: 0;
+            left: -150px;
+            z-index: 0;
+        }
+
+        @keyframes impulseFlow {
+            0% { top: 0; left: -150px; width: 150px; height: 2px; }
+            25% { top: 0; left: 100%; width: 150px; height: 2px; }
+            26% { top: 0; left: 100%; width: 2px; height: 150px; }
+            50% { top: 100%; left: 100%; width: 2px; height: 150px; }
+            51% { top: 100%; left: 100%; width: 150px; height: 2px; }
+            75% { top: 100%; left: -150px; width: 150px; height: 2px; }
+            76% { top: 100%; left: 0; width: 2px; height: 150px; }
+            100% { top: -150px; left: 0; width: 2px; height: 150px; }
+        }
+
+        .impulse-border {
+            position: relative;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 22px;
+            z-index: 1;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-nav {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+
+        .palette-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+        }
+
+        .palette-btn.active { 
+            border: 2px solid var(--neon-blue); 
+            box-shadow: 0 0 15px var(--neon-blue);
+            transform: scale(1.15);
+        }
+        .palette-btn.answered { background: var(--neon-purple); color: white; }
+        .palette-btn.skipped { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); }
+
+        /* Option Card Styles */
+        .option-card {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.02);
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--neon-violet);
+            transform: translateX(8px);
+        }
+
+        /* The Selected State with Shock Beam AND Hue */
+        .option-card.selected {
+            border-color: transparent;
+        }
+
+        /* The Shock Beam layer */
+        .option-card.selected::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: conic-gradient(
+                from 0deg, 
+                transparent, 
+                var(--neon-blue), 
+                var(--lavender), 
+                var(--neon-blue), 
+                transparent 40%
+            );
+            animation: rotateShock 1.5s linear infinite;
+            z-index: 0;
+        }
+
+        /* The Gradient Inner layer (Restoring the Hue) */
+        .option-card.selected::after {
+            content: '';
+            position: absolute;
+            inset: 1.5px;
+            /* Restoring the original gradient background */
+            background: linear-gradient(90deg, rgba(188, 19, 254, 0.25), rgba(0, 242, 255, 0.25)), #0f172a;
+            border-radius: inherit;
+            z-index: 1;
+        }
+
+        .option-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes rotateShock {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .review-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUpFade 0.5s forwards;
+        }
+
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #timer-display {
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="dynamic-bg">
+        <div class="light-orb bg-blue-500" style="top: -10%; left: -10%;"></div>
+        <div class="light-orb bg-purple-600" style="bottom: -10%; right: -10%;"></div>
+    </div>
+
+    <div id="app" class="max-w-6xl mx-auto p-4 md:p-8">
+        <header class="mb-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-violet-500 tracking-tight">
+                    Metals & Non-metals 2
+                </h1>
+                <p class="text-lavender font-medium tracking-wide opacity-80 mt-2 flex items-center justify-center md:justify-start gap-2">
+                    <span class="h-px w-8 bg-cyan-400"></span> Karun Madhav S. | Advanced CBSE Prep
+                </p>
+            </div>
+            <div class="glass-panel px-8 py-4 flex items-center gap-4 border-cyan-400/40">
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] uppercase tracking-[0.2em] opacity-50 font-bold">Time Left</span>
+                    <span id="timer-display" class="text-3xl font-mono text-cyan-400 font-bold leading-none">40:00</span>
+                </div>
+                <div class="h-10 w-px bg-white/10"></div>
+                <div class="w-12 h-12 rounded-full border-2 border-cyan-400/30 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8" id="main-grid">
+            <div class="lg:col-span-3 impulse-container">
+                <div id="quiz-container" class="impulse-border p-6 md:p-12 min-h-[500px] relative flex flex-col">
+                    <div id="question-content">
+                        <div id="question-header" class="flex justify-between items-start mb-8">
+                            <div class="flex flex-col gap-1">
+                                <span id="q-number" class="text-cyan-400 font-black text-2xl tracking-tighter">QUESTION 01</span>
+                                <div class="h-1 w-12 bg-gradient-to-r from-cyan-400 to-transparent rounded-full"></div>
+                            </div>
+                            <span id="q-source" class="text-[10px] font-bold uppercase tracking-widest bg-white/10 px-4 py-1.5 rounded-full text-lavender border border-white/5"></span>
+                        </div>
+                        <div id="q-text" class="text-xl md:text-2xl font-medium leading-relaxed mb-10 text-slate-100">
+                            Loading...
+                        </div>
+                        <div id="options-container" class="grid grid-cols-1 gap-4 mb-12"></div>
+                    </div>
+
+                    <div class="mt-auto pt-8 border-t border-white/5 flex flex-wrap justify-between items-center gap-4">
+                        <button id="prev-btn" class="btn-nav px-8 py-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-20 disabled:pointer-events-none text-sm font-bold uppercase tracking-widest">
+                            Previous
+                        </button>
+                        <div class="flex gap-4">
+                            <button id="finish-btn" class="btn-nav px-8 py-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 hover:bg-red-500/20 text-red-400 text-sm font-bold uppercase tracking-widest">
+                                Finish
+                            </button>
+                            <button id="next-btn" class="btn-nav px-12 py-3.5 rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.3)] text-sm font-bold uppercase tracking-widest">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="glass-panel p-6 sticky top-8">
+                    <h3 class="text-sm font-bold uppercase tracking-[0.2em] mb-6 text-white/60">Question Navigator</h3>
+                    <div id="palette-grid" class="grid grid-cols-5 gap-3"></div>
+                    <div class="mt-6 pt-6 border-t border-white/5">
+                         <div class="flex items-center gap-2 text-[10px] font-bold uppercase text-white/40">
+                             <div class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div> Impulse Active
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="results-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-2xl z-50 hidden overflow-y-auto py-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="glass-panel p-8 md:p-12 border-cyan-500/30 mb-8">
+                <h2 class="text-4xl md:text-5xl font-black text-center mb-10 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500">EXAM SUMMARY</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white/5 p-6 rounded-3xl text-center border border-white/5">
+                        <p class="text-xs font-bold uppercase tracking-widest opacity-40 mb-2">Total Score</p>
+                        <p id="res-score" class="text-4xl font-black text-cyan-400">0/20</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-3xl text-center border border-white/5">
+                        <p class="text-xs font-bold uppercase tracking-widest opacity-40 mb-2">Percentage</p>
+                        <p id="res-percent" class="text-4xl font-black text-purple-400">0%</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-3xl text-center border border-white/5">
+                        <p class="text-xs font-bold uppercase tracking-widest opacity-40 mb-2">Accuracy</p>
+                        <p id="res-accuracy" class="text-4xl font-black text-green-400">0%</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-3xl text-center border border-white/5">
+                        <p class="text-xs font-bold uppercase tracking-widest opacity-40 mb-2">Time Taken</p>
+                        <p id="res-time" class="text-4xl font-black text-yellow-400">0:00</p>
+                    </div>
+                </div>
+                <button onclick="location.reload()" class="w-full py-5 rounded-3xl bg-gradient-to-r from-cyan-600 to-violet-600 font-black text-lg uppercase tracking-[0.3em] hover:brightness-125 transition-all">
+                    Restart Challenge
+                </button>
+            </div>
+            <div class="space-y-6" id="review-container"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "An element A is soft and can be cut with a knife. This is very reactive to air and cannot be kept open in air. It reacts vigorously with water. Identify the element.", options: ["Magnesium", "Sodium", "Phosphorus", "Calcium"], correct: 1, source: "CBSE Previous Year" },
+            { q: "Which of the following properties is NOT generally exhibited by ionic compounds?", options: ["High melting point", "Electrical conductivity in solid state", "Solubility in water", "Electrical conductivity in molten state"], correct: 1, source: "CBSE Board 2020" },
+            { q: "A basic oxide is an oxide that reacts with water to form a base, or with an acid to form a salt and water. Which of the following is a basic oxide?", options: ["SO₂", "NO₂", "Na₂O", "CO₂"], correct: 2, source: "Standard Chemistry" },
+            { q: "Aluminum is used for making cooking utensils. Which of the following properties of aluminum are responsible for the same? (i) Good thermal conductivity, (ii) Good electrical conductivity, (iii) High melting point, (iv) Low reactivity.", options: ["(i) and (ii)", "(i) and (iii)", "(ii) and (iii)", "(i) and (iv)"], correct: 1, source: "Exemplar Problems" },
+            { q: "The electronic configurations of three elements X, Y and Z are X — 2, 8; Y — 2, 8, 7 and Z — 2, 8, 2. Which of the following is correct?", options: ["X is a metal", "Y is a metal", "Z is a non-metal", "Y is a non-metal and Z is a metal"], correct: 3, source: "Higher Order Thinking" },
+            { q: "Which of the following metals exist in their native state in nature? (i) Cu, (ii) Au, (iii) Zn, (iv) Ag", options: ["(i) and (ii)", "(ii) and (iii)", "(ii) and (iv)", "(iii) and (iv)"], correct: 2, source: "Metallurgy Basics" },
+            { q: "When dilute hydrochloric acid is added to reactive metals, which gas is evolved?", options: ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"], correct: 2, source: "Direct MCQ" },
+            { q: "The reaction between iron(III) oxide and aluminum is used to join railway tracks. This reaction is known as:", options: ["Combination reaction", "Thermite reaction", "Reduction reaction", "Displacement reaction"], correct: 1, source: "Industrial Applications" },
+            { q: "What is the nature of the oxide of a non-metal generally?", options: ["Basic", "Acidic", "Neutral", "Amphoteric"], correct: 1, source: "Acid-Base Nature" },
+            { q: "Which of the following metals does not react with cold as well as hot water?", options: ["Na", "Ca", "Mg", "Fe"], correct: 3, source: "Reactivity Exceptions" },
+            { q: "In the electrolytic refining of zinc, it is deposited on:", options: ["Anode", "Cathode", "At both electrodes", "Remains in solution"], correct: 1, source: "Electrolytic Refining" },
+            { q: "Which alloy contains mercury as one of its constituents?", options: ["Stainless steel", "Alnico", "Amalgam", "Brass"], correct: 2, source: "Alloys" },
+            { q: "The process of heating carbonate ores in limited supply of air to convert them into oxides is:", options: ["Roasting", "Calcination", "Smelting", "Reduction"], correct: 1, source: "Metallurgy Terms" },
+            { q: "Which of the following non-metals is lustrous?", options: ["Sulphur", "Oxygen", "Nitrogen", "Iodine"], correct: 3, source: "Non-metal Exceptions" },
+            { q: "Metals generally form ionic bonds with non-metals by:", options: ["Sharing electrons", "Transferring electrons", "Accepting protons", "Losing protons"], correct: 1, source: "Chemical Bonding" },
+            { q: "Galvanization is a method of protecting iron from rusting by coating it with a thin layer of:", options: ["Gallium", "Aluminum", "Zinc", "Silver"], correct: 2, source: "Corrosion Control" },
+            { q: "Which gas is released when metals react with very dilute nitric acid (HNO₃)?", options: ["NO₂", "NO", "H₂", "N₂O"], correct: 2, source: "Advanced Reactivity" },
+            { q: "Brass is an alloy of:", options: ["Copper and Tin", "Copper and Zinc", "Lead and Tin", "Copper and Nickel"], correct: 1, source: "Common Alloys" },
+            { q: "The atomic number of an element is 13. To which group and period does it belong?", options: ["Group 13, Period 3", "Group 3, Period 3", "Group 13, Period 2", "Group 3, Period 2"], correct: 0, source: "Periodic Table Link" },
+            { q: "Non-metals form negative ions by:", options: ["Losing electrons", "Gaining electrons", "Losing protons", "Gaining protons"], correct: 1, source: "Ionic Theory" }
+        ];
+
+        let currentIdx = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timeRemaining = 40 * 60;
+        let timerInterval;
+        const totalTime = 40 * 60;
+
+        function init() {
+            renderPalette();
+            loadQuestion(0);
+            startTimer();
+            document.getElementById('next-btn').onclick = () => currentIdx < questions.length - 1 ? loadQuestion(currentIdx + 1) : finishExam();
+            document.getElementById('prev-btn').onclick = () => currentIdx > 0 && loadQuestion(currentIdx - 1);
+            document.getElementById('finish-btn').onclick = () => finishExam();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                let mins = Math.floor(timeRemaining / 60);
+                let secs = timeRemaining % 60;
+                document.getElementById('timer-display').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                if (timeRemaining <= 0) finishExam();
+            }, 1000);
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            questions.forEach((_, i) => {
+                const btn = document.createElement('div');
+                btn.className = `palette-btn text-sm ${userAnswers[i] !== null ? 'answered' : 'skipped'} ${i === currentIdx ? 'active' : ''}`;
+                btn.textContent = (i + 1).toString().padStart(2, '0');
+                btn.onclick = () => loadQuestion(i);
+                grid.appendChild(btn);
+            });
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+            document.getElementById('q-number').textContent = `QUESTION ${(idx + 1).toString().padStart(2, '0')}`;
+            document.getElementById('q-source').textContent = q.source;
+            document.getElementById('q-text').textContent = q.q;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = `option-card p-5 rounded-2xl flex items-center gap-5 ${userAnswers[idx] === i ? 'selected' : ''}`;
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl border border-white/20 flex items-center justify-center text-xs font-black transition-colors ${userAnswers[idx] === i ? 'bg-cyan-400 text-slate-900 border-transparent' : 'bg-white/5'}">
+                        ${String.fromCharCode(65 + i)}
+                    </div>
+                    <span class="font-medium">${opt}</span>
+                `;
+                div.onclick = () => { userAnswers[idx] = i; loadQuestion(idx); };
+                container.appendChild(div);
+            });
+            document.getElementById('prev-btn').disabled = idx === 0;
+            document.getElementById('next-btn').textContent = idx === questions.length - 1 ? 'Finish' : 'Next';
+            renderPalette();
+        }
+
+        function finishExam() {
+            clearInterval(timerInterval);
+            let score = 0;
+            let attempted = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '<h3 class="text-2xl font-bold text-white/60 px-4">Detailed Analysis</h3>';
+
+            questions.forEach((q, i) => {
+                const isCorrect = userAnswers[i] === q.correct;
+                if (isCorrect) score++;
+                if (userAnswers[i] !== null) attempted++;
+
+                const card = document.createElement('div');
+                card.className = `glass-panel p-6 border ${isCorrect ? 'border-green-500/30 bg-green-500/5' : 'border-red-500/30 bg-red-500/5'} review-card`;
+                card.style.animationDelay = `${i * 0.15}s`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold uppercase tracking-widest ${isCorrect ? 'text-green-400' : 'text-red-400'}">Question ${i + 1}</span>
+                    </div>
+                    <p class="text-lg font-medium mb-4">${q.q}</p>
+                    <div class="space-y-2">
+                        <div class="text-sm p-3 rounded-xl bg-white/5 border border-white/5">
+                            <span class="opacity-50">Your Answer:</span> <span class="${isCorrect ? 'text-green-400' : 'text-red-400'} font-bold">${userAnswers[i] !== null ? q.options[userAnswers[i]] : 'Not Attempted'}</span>
+                        </div>
+                        ${!isCorrect ? `<div class="text-sm p-3 rounded-xl bg-green-500/10 border border-green-500/20"><span class="opacity-50 text-green-400">Correct Answer:</span> <span class="text-green-400 font-bold">${q.options[q.correct]}</span></div>` : ''}
+                    </div>
+                `;
+                reviewContainer.appendChild(card);
+            });
+
+            const timeUsed = totalTime - timeRemaining;
+            document.getElementById('res-score').textContent = `${score}/${questions.length}`;
+            document.getElementById('res-percent').textContent = `${Math.round((score / questions.length) * 100)}%`;
+            document.getElementById('res-accuracy').textContent = attempted > 0 ? `${Math.round((score / attempted) * 100)}%` : '0%';
+            document.getElementById('res-time').textContent = `${Math.floor(timeUsed / 60)}:${(timeUsed % 60).toString().padStart(2, '0')}`;
+            document.getElementById('results-modal').classList.remove('hidden');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
